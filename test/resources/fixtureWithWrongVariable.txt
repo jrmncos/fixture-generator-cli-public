@@ -1,0 +1,3 @@
+some solver info
+objective value
+W#20#10

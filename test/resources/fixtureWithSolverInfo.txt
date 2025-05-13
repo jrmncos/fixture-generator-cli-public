@@ -1,0 +1,3 @@
+some solver info
+objective value
+P#20

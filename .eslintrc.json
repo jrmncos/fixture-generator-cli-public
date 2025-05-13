@@ -1,0 +1,43 @@
+{
+  "extends": "eslint:recommended",
+  "rules": {
+    "semi": "warn",
+    "quotes": ["error", "double"]
+  },
+  "parser": "babel-eslint",
+  "parserOptions": {
+    "ecmaVersion": 2019
+  },
+  "overrides": [
+    {
+      "files": ["**/*.ts"],
+      "excludedFiles": "*.d.ts",
+      "env": { "browser": true, "es6": true, "node": true, "commonjs": true},
+      "extends": [
+        "eslint:recommended",
+        "plugin:@typescript-eslint/eslint-recommended",
+        "plugin:@typescript-eslint/recommended",
+        "oclif",
+        "oclif-typescript"
+      ],
+      "globals": { "Atomics": "readonly", "SharedArrayBuffer": "readonly" },
+      "parser": "@typescript-eslint/parser",
+      "parserOptions": {
+        "ecmaVersion": 2019,
+        "sourceType": "module",
+        "project": "./tsconfig.json"
+      },
+      "plugins": ["@typescript-eslint"],
+      "rules": {
+        "indent": ["error", 2, { "SwitchCase": 1 }],
+        "unicorn/filename-case": "off",
+        "object-curly-spacing": "off",
+        "lines-between-class-members": "off",
+        "comma-dangle": "off",
+        "linebreak-style": ["error", "unix"],
+        "quotes": ["error", "single"],
+        "@typescript-eslint/no-explicit-any": 0
+      }
+    }
+  ]
+}

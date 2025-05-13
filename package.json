@@ -1,0 +1,67 @@
+{
+  "name": "fixture-generator-cli",
+  "version": "0.0.0",
+  "description": "",
+  "author": "German @jrmncos",
+  "bin": {
+    "fixture-generator": "./bin/run"
+  },
+  "homepage": "https://github.com/jrmncos/fixture-generator-cli",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "repository": "jrmncos/hello-world",
+  "files": [
+    "/bin",
+    "/lib",
+    "/npm-shrinkwrap.json",
+    "/oclif.manifest.json"
+  ],
+  "dependencies": {
+    "@oclif/core": "^1",
+    "@oclif/plugin-help": "^5",
+    "ts-jest": "^27.1.3",
+    "underscore": "^1.13.2"
+  },
+  "devDependencies": {
+    "@oclif/test": "^2",
+    "@types/chai": "^4",
+    "@types/jest": "^27.5.2",
+    "@types/node": "^16.9.4",
+    "@typescript-eslint/parser": "^4.0.1",
+    "babel-eslint": "^10.1.0",
+    "chai": "^4",
+    "eslint": "^7.32.0",
+    "eslint-config-oclif": "^4",
+    "eslint-config-oclif-typescript": "^1.0.2",
+    "globby": "^11",
+    "jest": "^27.0.6",
+    "oclif": "^2",
+    "shx": "^0.3.3",
+    "ts-node": "^10.2.1",
+    "tslib": "^2.3.1",
+    "typescript": "^4.4.3"
+  },
+  "oclif": {
+    "bin": "fixture-generator",
+    "dirname": "fixture-generator",
+    "commands": "./lib/src/commands",
+    "plugins": [
+      "@oclif/plugin-help"
+    ]
+  },
+  "scripts": {
+    "build": "shx rm -rf lib && tsc -b && cp -r ./test/resources ./lib/test",
+    "lint": "eslint --fix --ext .ts .",
+    "postpack": "shx rm -f oclif.manifest.json",
+    "posttest": "eslint .",
+    "prepack": "oclif manifest && oclif readme",
+    "test": "NODE_ENV=test jest --coverage --env=node",
+    "version": "oclif readme && git add README.md"
+  },
+  "engines": {
+    "node": ">=12.0.0"
+  },
+  "keywords": [
+    "oclif"
+  ]
+}
